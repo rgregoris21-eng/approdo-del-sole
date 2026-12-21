@@ -3,18 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Approdo del Sole - Missioni</title>
+<title>Approdo del Sole</title>
+
 <style>
 body {
+  margin: 0;
   background: transparent;
-  color: #e8d5ad;
+  color: #26753c;
   font-family: Georgia, serif;
   text-align: center;
-  font-size: 20px;
+  font-size: 19px;
+  font-weight: bold;
 }
 </style>
 </head>
+
 <body>
-  <div id="contatore">Caricamento missione...</div>
+
+<div id="contatore">Caricamento...</div>
+
+<script>
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxpshJwKhSKp7WWKS5lf7w4qBtqdVVt3KEHK1zxTI9B-jpDLZ8YEUOHpC-BZJfjfcxV/exec";
+
+const parametri = new URLSearchParams(window.location.search);
+const missione = parametri.get("missione") || "Dame e alghe";
+
+function mostraContatore(dati) {
+  document.getElementById("contatore").textContent =
+    "✓ " + dati.missione + ": " + dati.totale + " avventurieri";
+}
+
+function caricaContatore() {
+  const script = document.createElement("script");
+  script.src = URL_SCRIPT +
+    "?missione=" + encodeURIComponent(missione) +
+    "&callback=mostraContatore&t=" + Date.now();
+
+  script.onerror = function() {
+    document.getElementById("contatore").textContent =
+      "Contatore non disponibile";
+  };
+
+  document.body.appendChild(script);
+}
+
+caricaContatore();
+setInterval(caricaContatore, 30000);
+</script>
+
 </body>
 </html>
