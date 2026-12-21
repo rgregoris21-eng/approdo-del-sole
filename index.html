@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Approdo del Sole</title>
 
 <style>
 body {
@@ -11,45 +11,65 @@ body {
   background: transparent;
   color: #26753c;
   font-family: Georgia, serif;
-  text-align: center;
   font-size: 19px;
   font-weight: bold;
+  text-align: center;
+}
+
+#elenco {
+  padding: 5px;
+}
+
+.voce {
+  margin: 5px 0;
 }
 </style>
 </head>
 
 <body>
 
-<div id="contatore">Caricamento...</div>
+<div id="elenco">Caricamento missioni...</div>
 
 <script>
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxpshJwKhSKp7WWKS5lf7w4qBtqdVVt3KEHK1zxTI9B-jpDLZ8YEUOHpC-BZJfjfcxV/exec";
 
-const parametri = new URLSearchParams(window.location.search);
-const missione = parametri.get("missione") || "Dame e alghe";
+function mostraMissioni(dati) {
+  const elenco = document.getElementById("elenco");
+  elenco.innerHTML = "";
 
-function mostraContatore(dati) {
-  document.getElementById("contatore").textContent =
-    "✓ " + dati.missione + ": " + dati.totale + " avventurieri";
+  if (!dati.missioni || dati.missioni.length === 0) {
+    elenco.textContent = "Nessuna missione accettata";
+    return;
+  }
+
+  dati.missioni.forEach(function(missione) {
+    const voce = document.createElement("div");
+    voce.className = "voce";
+    voce.textContent =
+      "✓ " + missione.missione + ": " +
+      missione.totale + " avventurieri";
+    elenco.appendChild(voce);
+  });
 }
 
-function caricaContatore() {
+function caricaMissioni() {
   const script = document.createElement("script");
+
   script.src = URL_SCRIPT +
-    "?missione=" + encodeURIComponent(missione) +
-    "&callback=mostraContatore&t=" + Date.now();
+    "?callback=mostraMissioni&t=" + Date.now();
 
   script.onerror = function() {
-    document.getElementById("contatore").textContent =
-      "Contatore non disponibile";
+    document.getElementById("elenco").textContent =
+      "Missioni non disponibili";
   };
 
   document.body.appendChild(script);
 }
 
-caricaContatore();
-setInterval(caricaContatore, 30000);
+caricaMissioni();
+setInterval(caricaMissioni, 30000);
 </script>
 
 </body>
 </html>
+
