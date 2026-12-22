@@ -78,12 +78,14 @@ button {
 
   <h3>⚔️ Chiusura sessione</h3>
 
-  <form
-    <input type="hidden" name="test" value="1">
+  
+<form
     id="formSessione"
     method="POST"
     target="risultato"
     action="https://script.google.com/macros/s/AKfycbwJkgurQsAVErUnAdIWehaDXCxqvh_bhWc_ItnK8iycuq6ZbgTEx9ljZr0luKh-qTE/exec">
+
+    <input type="hidden" name="test" value="1">
 
     <label>PIN Master</label>
     <input type="password" name="pin" required>
@@ -101,7 +103,8 @@ button {
       Conferma sessione e azzera
     </button>
 
-  </form>
+</form>
+
 
   <iframe name="risultato" id="risultato" title="Esito registrazione"></iframe>
 
