@@ -13,7 +13,7 @@ body {
   font-family: Georgia, serif;
   font-size: 16px;
   font-weight: bold;
-  text-align: center;
+  text-align: left;
 }
 
 #elenco {
@@ -47,7 +47,7 @@ function mostraMissioni(dati) {
     voce.className = "voce";
     voce.textContent =
       "✓ " + missione.missione + ": " +
-      missione.totale + " avventurieri";
+      missione.totale;
     elenco.appendChild(voce);
   });
 }
