@@ -1,1 +1,115 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Chiusura sessione - Approdo del Sole</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #e8dfcb;
+      font-family: 'Alegreya', serif;
+      color: #382b1c;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .pergamena {
+      max-width: 550px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #f7edda;
+      border: 5px double #b18b50;
+      border-radius: 8px;
+      box-shadow: 0 5px 18px #6b573c55;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      color: #67451f;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: 600;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 11px;
+      margin-top: 5px;
+      border: 1px solid #b18b50;
+      border-radius: 4px;
+      background: #fffaf0;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    button, .torna {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 24px;
+      padding: 13px;
+      background: #67451f;
+      color: #f7edda;
+      border: 2px solid #b18b50;
+      border-radius: 5px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button:hover, .torna:hover {
+      background: #87602f;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pergamena">
+
+    <h1>GLI ANNALI DI APPRODO DEL SOLE</h1>
+
+    <p>Compila il registro per chiudere la sessione e azzerare i conteggi delle missioni.</p>
+
+    <form
+      method="POST"
+      target="_blank"
+      action="https://script.google.com/macros/s/AKfycbwJkgurQsAVErUnAdIWehaDXCxqvh_bhWc_ItnK8iycuq6ZbgTEx9ljZr0luKh-qTE/exec">
+
+      <label>PIN Master</label>
+      <input type="password" name="pin" required>
+
+      <label>Data della sessione</label>
+      <input type="date" name="dataSessione" required>
+
+      <label>Missione svolta</label>
+      <input type="text" name="missione" placeholder="Nome della missione" required>
+
+      <label>Personaggi giocanti</label>
+      <input type="text" name="personaggi" placeholder="Es. Arwen, Thorin, Elara" required>
+
+      <button type="submit">
+        Conferma sessione e azzera
+      </button>
+    </form>
+
+    <a class="torna" href="https://rgregoris21-eng.github.io/approdo-del-sole/">
+      TORNA ALLA BACHECA
+    </a>
+
+  </div>
+</body>
+</html>
+
